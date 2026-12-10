@@ -1,20 +1,33 @@
-#include <stdio.h>
 #include <math.h>
+#include <stdio.h>
+
+#ifndef M_PI
+#define M_PI 3.14159265358979323846
+#endif
 
 void calc_trig(double deg, double *s, double *c, double *t);
 
 int main(void)
 {
-    double deg;
-    double s, c, t;
-    scanf("%lf", &deg);
-    /* TODO: calc_trig を呼び出して s, c, t に結果を格納 */
+    double deg = 0.0;
+    double sin_val = 0.0;
+    double cos_val = 0.0;
+    double tan_val = 0.0;
 
-    printf("%.4f,%.4f,%.4f", s, c, t);
+    if (scanf("%lf", &deg) != 1)
+    {
+        return 1;
+    }
+
+    calc_trig(deg, &sin_val, &cos_val, &tan_val);
+    printf("%.4f,%.4f,%.4f", sin_val, cos_val, tan_val);
     return 0;
 }
 
 void calc_trig(double deg, double *s, double *c, double *t)
 {
-    /* TODO: deg(度) をラジアンに直し、*s, *c, *t にそれぞれ代入する */
+    double rad = deg * M_PI / 180.0;
+    *s = sin(rad);
+    *c = cos(rad);
+    *t = tan(rad);
 }
